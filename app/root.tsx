@@ -8,6 +8,7 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import Header from "./header/header";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -32,10 +33,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
-        {children}
-        <ScrollRestoration />
-        <Scripts />
+      <body className="h-screen bg-background">
+        <div className="flex flex-col h-screen justify-between">
+          <Header />
+          <main className="w-2/3 top-0 min-h-lvh mx-auto px-4">{children}</main>
+          <ScrollRestoration />
+          <Scripts />
+          <footer className="sticky bottom-0 w-full bg-purple-800 text-light">
+            <span className="flex w-screen justify-center py-4">
+              &copy;2025 JiboStudio LLC
+            </span>
+          </footer>
+        </div>
       </body>
     </html>
   );
