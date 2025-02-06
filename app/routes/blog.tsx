@@ -8,8 +8,6 @@ export async function loader() {
   const blogs = files.map((file) =>
     matter(fs.readFileSync("./app/routes/blog/" + file))
   );
-  console.log("!!! files: ", files);
-  console.log("!!! blogs: ", blogs);
 
   return blogs;
 }

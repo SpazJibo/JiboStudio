@@ -9,6 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import Header from "./header/header";
+import Footer from "./footer/footer";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -33,17 +34,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="h-screen bg-background">
-        <div className="flex flex-col h-screen justify-between">
+      <body className="h-screen bg-[#f0f4ff] dark:bg-[#2F2749]">
+        <div className="flex flex-col justify-between">
           <Header />
-          <main className="w-2/3 top-0 min-h-lvh mx-auto px-4">{children}</main>
+          <main className="w-3/4 md:w-2/3 mx-auto px-0 pt-0 pb-0 md:px-4 md:pt-4 md:pb-16">
+            {children}
+          </main>
+          <Footer />
           <ScrollRestoration />
           <Scripts />
-          <footer className="sticky bottom-0 w-full bg-purple-800 text-light">
-            <span className="flex w-screen justify-center py-4">
-              &copy;2025 JiboStudio LLC
-            </span>
-          </footer>
         </div>
       </body>
     </html>

@@ -1,10 +1,50 @@
 ---
 title: "Welcome React Router"
-author: "Curtis Allen Gibeaut Jr."
-excerpt: This site has been built with MDX as well as React-Router v7.
+date: "2025-02-05"
+excerpt: "Discover how our site leverages React Router v7 for powerful routing, and how our blog benefits from the dynamic duo of @mdx-js/rollup and Vite."
+tags: ["React Router v7", "MDX", "Vite", "Web Development", "JavaScript"]
 ---
 
-## Welcome React Router v7
+# Modern Routing & Build Magic
 
-So this site has been built with React-Router v7.
+Welcome to our latest blog post! Today, we’re excited to share how our site is built using **React Router v7**. This modern routing library has transformed the way we handle navigation, offering a more streamlined API, improved performance, and an enhanced developer experience.
 
+## Why React Router v7?
+
+React Router v7 introduces several improvements over previous versions, including:
+
+- **Simplified Route Configuration**: Easily define nested routes with a clean and intuitive API.
+- **Enhanced Data Loading**: Integrated support for data loaders helps fetch and manage data more efficiently.
+- **Improved Performance**: Optimized route matching and rendering lead to smoother navigations and better user experiences.
+
+These enhancements allow us to create more dynamic and responsive applications, ensuring that our site remains robust and user-friendly.
+
+## Building the Blog with @mdx-js/rollup and Vite
+
+Our blog isn’t just about sharing insights—it’s also a showcase of modern tooling. We leverage **@mdx-js/rollup** and **Vite** to create a fast, flexible, and enjoyable development experience.
+
+### @mdx-js/rollup
+
+[@mdx-js/rollup](https://github.com/mdx-js/mdx) enables us to write rich content by blending Markdown with JSX. This means we can include interactive components, dynamic data, and custom layouts right alongside our prose. The result is a blog that’s not only visually appealing but also highly interactive.
+
+### Vite
+
+[Vite](https://vitejs.dev/) is our build tool of choice due to its blazing-fast development server and efficient bundling capabilities. With Vite, we benefit from:
+
+- **Instant Hot Module Replacement (HMR)**: See changes in real-time as you edit your code.
+- **Optimized Build Performance**: Streamlined bundling processes mean faster load times for our users.
+- **Modern Features**: Out-of-the-box support for ES modules and advanced optimizations.
+
+### A Peek Under the Hood
+
+Below is an example of how we integrate MDX with Vite using @mdx-js/rollup:
+
+```js
+// vite.config.js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import mdx from '@mdx-js/rollup'
+
+export default defineConfig({
+  plugins: [react(), mdx()]
+})
