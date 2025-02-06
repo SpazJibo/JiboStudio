@@ -3,7 +3,7 @@ import matter from "gray-matter";
 import { Link } from "react-router";
 
 export async function loader() {
-  const files = fs.readdirSync("./app/routes/blog/");
+  const files = fs.readdirSync("./app/routes/blog");
 
   const blogs = files.map((file) =>
     matter(fs.readFileSync("./app/routes/blog/" + file))

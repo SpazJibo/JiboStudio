@@ -23,7 +23,7 @@ export default function Home() {
             <img
               src="/images/cloudservices.png"
               alt="Cloud Consulting"
-              className="w-full h-[64] object-cover"
+              className="w-full h-[64px] object-cover"
             />
             <div className="p-4">
               <h3 className="text-xl font-semibold mb-2">Cloud Consulting</h3>
@@ -39,7 +39,7 @@ export default function Home() {
             <img
               src="/images/mobileservice.png"
               alt="Mobile Consulting"
-              className="w-full h-[64] object-cover"
+              className="w-full h-[64px] object-cover"
             />
             <div className="p-4">
               <h3 className="text-xl font-semibold mb-2">Mobile Consulting</h3>
@@ -55,7 +55,7 @@ export default function Home() {
             <img
               src="/images/ai.png"
               alt="AI Consulting"
-              className="w-full h-[64] object-cover"
+              className="w-full h-[64px] object-cover"
             />
             <div className="p-4">
               <h3 className="text-xl font-semibold mb-2">AI Consulting</h3>
