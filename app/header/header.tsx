@@ -13,13 +13,13 @@ const Header = () => {
 
 	return (
 		<header className="fixed w-full shadow-md z-50 overflow-x-hidden overflow-y-hidden">
-			<nav className="bg-gradient-to-l from-secondary to-primary">
+			<nav className="bg-gradient-to-r from-primary to-secondary">
 				<div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
 					<div className="flex justify-between items-center h-16 md:h-20 overflow-x-hidden overflow-y-hidden">
 						{/* Logo */}
 						<div className="flex-shrink-0">
-							<a href="/" className="text-white font-bold text-xl">
-								JiboStudio
+							<a href="/">
+								<img src="/images/JiboStudioText.png" alt="JiboStudio Logo" className="h-16 w-auto" />
 							</a>
 						</div>
 
