@@ -1,3 +1,38 @@
+@keyframes orbMove1 {
+  0% { transform: translateX(0) scale(1); }
+  25% { transform: translateX(25vw) scale(1.1); }
+  50% { transform: translateX(50vw) scale(1.2); }
+  75% { transform: translateX(75vw) scale(1.1); }
+  100% { transform: translateX(100vw) scale(1); }
+}
+
+@keyframes orbMove2 {
+  0% { transform: translateX(0) scale(1); }
+  25% { transform: translateX(-25vw) scale(1.1); }
+  50% { transform: translateX(-50vw) scale(1.2); }
+  75% { transform: translateX(-75vw) scale(1.1); }
+  100% { transform: translateX(-100vw) scale(1); }
+}
+
+@keyframes orbMove3 {
+  0% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(25vh) scale(1.1); }
+  50% { transform: translateY(50vh) scale(1.2); }
+  75% { transform: translateY(75vh) scale(1.1); }
+  100% { transform: translateY(100vh) scale(1); }
+}
+
+.orb1 {
+  animation: orbMove1 20s infinite alternate;
+}
+
+.orb2 {
+  animation: orbMove2 20s infinite alternate;
+}
+
+.orb3 {
+  animation: orbMove3 20s infinite alternate;
+}
 @import "tailwindcss";
 
 @keyframes neonMove1 {

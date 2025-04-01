@@ -19,6 +19,16 @@ export default function Layout() {
 			<div className="relative z-10 mt-16 mb-16 md:mt-20 md:mb-20">
 				<Outlet />
 			</div>
+			{/* Neon Orbs */}
+			<div
+				className="hidden md:block absolute bg-yellow-500 blur-2xl opacity-30 rounded-full w-16 h-16 top-1/3 left-0 orb1"
+			></div>
+			<div
+				className="hidden md:block absolute bg-purple-500 blur-2xl opacity-30 rounded-full w-20 h-20 bottom-1/4 right-0 orb2"
+			></div>
+			<div
+				className="hidden md:block absolute bg-red-500 blur-2xl opacity-30 rounded-full w-12 h-12 top-0 right-1/4 orb3"
+			></div>
 		</div>
 	);
 }
