@@ -17,7 +17,7 @@ export default function Home() {
 						Hello, I'm Jibo! Welcome to JiboStudio home of my personal consulting business, and my creative outlet as well. I'm a passionate software developer and software architect, creative thinker, and lifelong learner. I've spent the last 20+ years building software solutions in a number of technologies. My primary passions are around Web, Mobile, Cloud and AI.
 					</p>
 					<ul className="list-disc pl-5 mt-4 text-lg text-gray-600 dark:text-white">
-						<li>I've worked for both small and large organizations like GE Healthcare.</li>
+						<li>I've worked for both small and large businesses.</li>
 						<li>I've helped transition traditionally hosted solutions to cloud native.</li>
 						<li>Technologies I've used include C# .Net, Java, JavaScript/Typescript, React, React Native, Python.</li>
 					</ul>
