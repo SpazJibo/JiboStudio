@@ -12,10 +12,10 @@ const Header = () => {
 	}, [isDark]);
 
 	return (
-		<header className="fixed w-full shadow-md z-50">
+		<header className="fixed w-full shadow-md z-50 overflow-x-hidden overflow-y-hidden">
 			<nav className="bg-gradient-to-l from-secondary to-primary">
-				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-					<div className="flex justify-between items-center h-16 md:h-20">
+				<div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+					<div className="flex justify-between items-center h-16 md:h-20 overflow-x-hidden overflow-y-hidden">
 						{/* Logo */}
 						<div className="flex-shrink-0">
 							<a href="/" className="text-white font-bold text-xl">
@@ -39,10 +39,10 @@ const Header = () => {
 									Blog
 								</a>
 								<a
-									href="/about"
+									href="/contact"
 									className="text-white hover:text-tertiary hover:underline px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
 								>
-									About
+									Contact
 								</a>
 							</div>
 						</div>
@@ -114,10 +114,10 @@ const Header = () => {
 								Blog
 							</a>
 							<a
-								href="/about"
+								href="/contact"
 								className="block text-white hover:text-tertiary hover:underline px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
 							>
-								About
+								Contact
 							</a>
 						</div>
 					</div>

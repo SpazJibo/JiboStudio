@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+@keyframes neonMove1 {
+  0% { transform: rotate(15deg) translate(0, 0); }
+  100% { transform: rotate(15deg) translate(20px, -20px); }
+}
+@keyframes neonMove2 {
+  0% { transform: rotate(-15deg) translate(0, 0); }
+  100% { transform: rotate(-15deg) translate(-20px, 20px); }
+}
+@keyframes neonMove3 {
+  0% { transform: rotate(25deg) translate(0, 0); }
+  100% { transform: rotate(25deg) translate(20px, 20px); }
+}
+
+.element1 {
+  animation: neonMove1 25s infinite alternate;
+}
+
+.element2 {
+  animation: neonMove2 25s infinite alternate;
+}
+
+.element3 {
+  animation: neonMove3 25s infinite alternate;
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";

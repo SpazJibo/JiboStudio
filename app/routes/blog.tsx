@@ -4,14 +4,12 @@ import { Link } from "react-router";
 
 export async function loader() {
 	const blogFiles = import.meta.glob("./blog/*.mdx", { as: "raw" });
-	console.log("!!! blogFiles: ", blogFiles);
 	const blogs = await Promise.all(
 		Object.values(blogFiles).map(async (getContent) => {
 			const content = await getContent();
 			return matter(content);
 		})
 	);
-	console.log("!!! blogs: ", blogs);
 	return blogs;
 }
 
@@ -34,6 +32,13 @@ export default function Blog({ loaderData }: any) {
 								>
 									{blog?.data?.title}
 								</Link>
+								<span className="block text-sm py-1">
+									{new Date(blog?.data?.date).toLocaleDateString('en-US', {
+										year: 'numeric',
+										month: 'long',
+										day: 'numeric',
+									})}
+								</span>
 								<span className="block text-sm py-1">
 									{blog?.data?.excerpt}
 								</span>
