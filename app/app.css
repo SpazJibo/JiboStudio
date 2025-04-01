@@ -2,15 +2,24 @@
 
 @keyframes neonMove1 {
   0% { transform: rotate(15deg) translate(0, 0); }
-  100% { transform: rotate(15deg) translate(20px, -20px); }
+  25% { transform: rotate(45deg) translate(20px, -20px); }
+  50% { transform: rotate(75deg) translate(40px, -40px); }
+  75% { transform: rotate(105deg) translate(20px, -60px); }
+  100% { transform: rotate(135deg) translate(0, -80px); }
 }
 @keyframes neonMove2 {
   0% { transform: rotate(-15deg) translate(0, 0); }
-  100% { transform: rotate(-15deg) translate(-20px, 20px); }
+  25% { transform: rotate(-45deg) translate(-20px, 20px); }
+  50% { transform: rotate(-75deg) translate(-40px, 40px); }
+  75% { transform: rotate(-105deg) translate(-20px, 60px); }
+  100% { transform: rotate(-135deg) translate(0, 80px); }
 }
 @keyframes neonMove3 {
   0% { transform: rotate(25deg) translate(0, 0); }
-  100% { transform: rotate(25deg) translate(20px, 20px); }
+  25% { transform: rotate(55deg) translate(20px, 20px); }
+  50% { transform: rotate(85deg) translate(40px, 40px); }
+  75% { transform: rotate(115deg) translate(20px, 60px); }
+  100% { transform: rotate(145deg) translate(0, 80px); }
 }
 
 .element1 {
