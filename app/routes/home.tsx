@@ -19,7 +19,7 @@ export default function Home() {
 					<ul className="list-disc pl-5 mt-4 text-lg text-gray-600 dark:text-white">
 						<li>I've worked for both small and large organizations like GE Healthcare.</li>
 						<li>I've helped transition traditionally hosted solutions to cloud native.</li>
-						<li>Technologies I've used include C# .Net, JavaScript/Typescript, React, React Native, Python.</li>
+						<li>Technologies I've used include C# .Net, Java, JavaScript/Typescript, React, React Native, Python.</li>
 					</ul>
 				</div>
 			</section>
