@@ -6,6 +6,12 @@
   100% { transform: translateX(100vw) scale(1); }
 }
 
+@keyframes orbMove1pulse {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(20); }
+  100% { filter: brightness(1); }
+}
+
 @keyframes orbMove2 {
   0% { transform: translateX(0) scale(1); }
   25% { transform: translateX(-25vw) scale(1.1); }
@@ -23,14 +29,17 @@
 }
 
 .orb1 {
+  animation: orbMove1pulse 2s infinite alternate;
   animation: orbMove1 20s infinite alternate;
 }
 
 .orb2 {
+  animation: orbMove1pulse 2s infinite alternate;
   animation: orbMove2 20s infinite alternate;
 }
 
 .orb3 {
+  animation: orbMove1pulse 2s infinite alternate;
   animation: orbMove3 20s infinite alternate;
 }
 @import "tailwindcss";
