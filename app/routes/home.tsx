@@ -1,8 +1,32 @@
+import { useState, useEffect } from 'react';
+
 export default function Home() {
+	const [transform, setTransform] = useState('');
+
+	useEffect(() => {
+		const handleMouseMove = (e: MouseEvent) => {
+			const { clientX, clientY, view } = e;
+			if (view) {
+				const { innerWidth, innerHeight } = view;
+				const x = clientX - innerWidth / 2;
+				const y = clientY - innerHeight / 2;
+				const rotateX = (y / innerHeight) * 30;
+				const rotateY = (x / innerWidth) * -30;
+				setTransform(`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`);
+			}
+		};
+
+		window.addEventListener('mousemove', handleMouseMove);
+
+		return () => {
+			window.removeEventListener('mousemove', handleMouseMove);
+		};
+	}, []);
+
 	return (
 		<div className="container mx-auto px-4 py-8">
 			<section className="flex flex-col md:flex-row items-start">
-				<div className="md:w-1/3">
+				<div className="md:w-1/3" style={{ transform }}>
 					<img
 						src="/images/profile.png"
 						alt="Profile"
