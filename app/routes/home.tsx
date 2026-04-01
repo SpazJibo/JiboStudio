@@ -38,7 +38,7 @@ export default function Home() {
 						Hi I'm Jibo
 					</h1>
 					<p className="text-lg text-gray-600 dark:text-white">
-						Hello, I'm Jibo! Welcome to JiboStudio, the home of my personal business and my creative outlet. I am a digital nomad, software developer/architect, creative thinker, and lifelong learner. I've spent the last 20+ years building software solutions in a variety of technologies. My primary passions are around Web, Mobile, Cloud, and AI.
+						Hello, I'm Jibo! Welcome to JiboStudio, the home of my personal and my creative outlet. I am a digital nomad, software developer/architect, creative thinker, and lifelong learner. I've spent the last 20+ years building software solutions in a variety of technologies. My primary passions are around Web, Mobile, Cloud, and AI.
 					</p>
 					<p className="text-lg text-gray-600 dark:text-white mt-4">
 						As a polyglot developer, I thrive on exploring new languages and frameworks. Recently, I've been delving into the world of Large Language Models (LLMs) and Agentic Workflows, which are reshaping the landscape of AI and automation.
