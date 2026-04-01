@@ -44,6 +44,12 @@ const Header = () => {
 								>
 									Contact
 								</a>
+								<a
+									href="/dade"
+									className="text-white hover:text-tertiary hover:underline px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
+								>
+									Dade
+								</a>
 							</div>
 						</div>
 
@@ -118,6 +124,12 @@ const Header = () => {
 								className="block text-white hover:text-tertiary hover:underline px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
 							>
 								Contact
+							</a>
+							<a
+								href="/dade"
+								className="block text-white hover:text-tertiary hover:underline px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
+							>
+								Dade
 							</a>
 						</div>
 					</div>
