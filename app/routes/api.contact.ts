@@ -25,7 +25,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
 	try {
 		await resend.emails.send({
-			from: "JiboStudio Contact <noreply@jibostudio.com>",
+			from: "JiboStudio Contact <onboarding@resend.dev>",
 			to: "contact@jibostudio.com",
 			replyTo: email,
 			subject: `Contact form: ${name}`,
