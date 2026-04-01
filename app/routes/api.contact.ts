@@ -1,7 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { Resend } from "resend";
 
-const resend = new Resend("re_huzpQpBD_KsFBC4Vbe8pyPpucvqz2yUbQ");
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function action({ request }: ActionFunctionArgs) {
 	if (request.method !== "POST") {
@@ -25,7 +25,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
 	try {
 		await resend.emails.send({
-			from: "JiboStudio Contact <onboarding@resend.dev>",
+			from: "JiboStudio Contact <noreply@jibostudio.com>",
 			to: "contact@jibostudio.com",
 			replyTo: email,
 			subject: `Contact form: ${name}`,
