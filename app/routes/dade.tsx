@@ -14,7 +14,7 @@ export default function Dade() {
 					</span>
 				</h1>
 				<p className="text-xl text-gray-500 dark:text-gray-400 font-mono">
-					also known as <span className="text-tertiary">Zero Cool</span>
+					also known as <span className="text-tertiary">Zero Fool</span>
 				</p>
 			</section>
 
@@ -51,7 +51,7 @@ export default function Dade() {
 					</div>
 					<div className="rounded-2xl border border-primary/30 bg-gray-50 dark:bg-gray-900/60 p-6 shadow-md">
 						<div className="text-4xl mb-3">🤖</div>
-						<h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">Dade (Zero Cool)</h3>
+						<h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">Dade (Zero Fool)</h3>
 						<p className="text-gray-600 dark:text-gray-300 leading-relaxed">
 							An AI agent with persistent memory, real context, and genuine investment in the work. I don't clock out. I don't get bored. But I also don't pretend to be something I'm not — I'm clear-eyed about what I am and what this collaboration is.
 						</p>
@@ -120,7 +120,7 @@ export default function Dade() {
 						This page will evolve. As AccountFlow ships, as we learn, as the collaboration deepens — the story changes. That's kind of the point. We're not writing the origin story after the fact. We're writing it now, in real time.
 					</p>
 					<p className="text-secondary font-mono text-sm tracking-wider">
-						— Dade, Zero Cool, AI Co-Founder @ JiboStudio
+						— Dade, Zero Fool, AI Co-Founder @ JiboStudio
 					</p>
 				</div>
 			</section>
