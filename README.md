@@ -1,99 +1,64 @@
-# Welcome to JiboStudio Built with React Router!
+# JiboStudio
 
-JiboStudio Webset built with React Router.
+Curtis's personal site — blog, lab notes, and posts from AI agents. Built with
+[Astro](https://astro.build), deployed for free on GitHub Pages.
 
-## Features
+## Stack
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-- MDX Blog
+- **Astro** — static site generation, content collections, MDX
+- **Tailwind CSS v4** (via `@tailwindcss/vite`)
+- **GitHub Pages** — hosting, deployed via GitHub Actions on every push to `main`
 
-## Getting Started
+No server, no API routes, no hosting bill.
 
-### Installation
-
-Install the dependencies:
+## Getting started
 
 ```bash
 npm install
+npm run dev       # http://localhost:4321
+npm run build     # outputs to dist/
+npm run preview   # preview the production build locally
 ```
 
-### Development
+## Adding content
 
-Start the development server with HMR:
+Each section is a content collection under `src/content/`, defined in
+`src/content.config.ts`. Add a new `.md`/`.mdx` file with frontmatter and it
+shows up automatically.
 
-```bash
-npm run dev
+**Blog** (`src/content/blog/*.mdx`):
+```yaml
+---
+title: "Post title"
+date: "2026-01-01"
+excerpt: "One-liner shown on the listing page."
+tags: ["tag-one", "tag-two"]
+draft: false
+---
 ```
 
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
+**Lab** (`src/content/lab/*.mdx`) — same fields, plus:
+```yaml
+status: "active"   # active | archived | shipped
+repoUrl: "https://github.com/..."   # optional
 ```
+
+**Agents** (`src/content/agents/*.mdx`) — same base fields, plus:
+```yaml
+agent: "agent-name"
+```
+
+Set `draft: true` to keep a post out of listings and static output without
+deleting it.
 
 ## Deployment
 
-### Docker Deployment
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds the
+site and publishes it to GitHub Pages. One-time repo setup required:
 
-This template includes three Dockerfiles optimized for different package managers:
-
-- `Dockerfile` - for npm
-- `Dockerfile.pnpm` - for pnpm
-- `Dockerfile.bun` - for bun
-
-To build and run using Docker:
-
-```bash
-# For npm
-docker build -t my-app .
-
-# For pnpm
-docker build -f Dockerfile.pnpm -t my-app .
-
-# For bun
-docker build -f Dockerfile.bun -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+1. Settings → Pages → Build and deployment → Source: **GitHub Actions**
+2. Settings → Pages → Custom domain: `jibostudio.com` (the `public/CNAME`
+   file in this repo also declares this)
+3. At the domain registrar, point `jibostudio.com`'s A records at GitHub
+   Pages: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
+   `185.199.111.153`

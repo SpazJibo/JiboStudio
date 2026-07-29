@@ -4,11 +4,6 @@
 .env.*.local
 /node_modules/
 
-# React Router
-/.react-router/
-/build/
-
-# amplify
-.amplify
-amplify_outputs*
-amplifyconfiguration*
+# Astro
+dist/
+.astro/

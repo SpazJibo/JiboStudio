@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("lab", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.date.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<BaseLayout title={post.data.title} description={post.data.excerpt}>
+  <article class="max-w-3xl mx-auto px-4 py-16 prose dark:prose-invert prose-headings:text-tertiary">
+    <h1>{post.data.title}</h1>
+    <p class="text-sm text-gray-500 dark:text-gray-400 -mt-4">
+      {formattedDate} &middot; <span class="uppercase">{post.data.status}</span>
+      {post.data.repoUrl && (
+        <>
+          &middot; <a href={post.data.repoUrl} target="_blank" rel="noreferrer">repo</a>
+        </>
+      )}
+    </p>
+    <Content />
+  </article>
+</BaseLayout>
