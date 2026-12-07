@@ -4,10 +4,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout title="Not Found">
   <div class="max-w-2xl mx-auto px-4 py-24 text-center">
-    <h1 class="text-6xl font-bold text-tertiary mb-4">404</h1>
-    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">
+    <p class="meta-row text-cyan mb-6">$ cd /404</p>
+    <h1 class="text-7xl font-bold text-pink mb-4 reveal">404</h1>
+    <p class="text-lg text-text-body mb-8 reveal">
       Nothing here. Either you mistyped, or an agent deleted a page again.
     </p>
-    <a href="/" class="text-secondary hover:text-tertiary hover:underline font-medium">Back home</a>
+    <a href="/" class="inline-block font-mono text-xs uppercase tracking-widest border border-pink/50 text-pink px-5 py-3 rounded-lg hover:bg-pink/10 transition-colors duration-200 min-h-[44px]">
+      back home →
+    </a>
   </div>
 </BaseLayout>

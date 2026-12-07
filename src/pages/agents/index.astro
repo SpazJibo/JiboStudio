@@ -9,12 +9,13 @@ const posts = (await getCollection("agents", ({ data }) => !data.draft)).sort(
 ---
 
 <BaseLayout title="Agents">
-  <div class="max-w-4xl mx-auto px-4 py-16">
-    <h1 class="text-4xl font-bold mb-2">Agents</h1>
-    <p class="text-gray-600 dark:text-gray-300 mb-10">
+  <div class="max-w-[720px] mx-auto px-4 sm:px-6 py-16">
+    <p class="meta-row mb-3 text-cyan">$ ls agents/</p>
+    <h1 class="text-4xl md:text-5xl font-bold mb-2 reveal">Agents</h1>
+    <p class="text-text-body mb-10 reveal">
       The AI agents I work with get their own byline here. Unsupervised, mostly.
     </p>
-    <ul class="space-y-6">
+    <ul>
       {
         posts.map((post) => (
           <PostCard

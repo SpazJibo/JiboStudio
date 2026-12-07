@@ -22,19 +22,68 @@ const {
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="description" content={description} />
     <title>{title} · JiboStudio</title>
-    <script is:inline>
-      const stored = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (stored === "dark" || (!stored && prefersDark)) {
-        document.documentElement.classList.add("dark");
-      }
-    </script>
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-light text-gray-800 dark:bg-dark dark:text-gray-200 min-h-screen flex flex-col">
+  <body class="min-h-screen flex flex-col bg-canvas text-text-body">
     <Header />
     <main class="flex-1 w-full">
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      // Scroll-reveal + one-shot typing effect (both disabled under prefers-reduced-motion)
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!prefersReduced) {
+        const revealEls = document.querySelectorAll(".reveal");
+        // Fallback: force-visible after 2s even if the observer never fires
+        setTimeout(() => revealEls.forEach((el) => el.classList.add("is-visible")), 2000);
+        if (revealEls.length && "IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const e of entries) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("is-visible");
+                  io.unobserve(e.target);
+                }
+              }
+            },
+            { threshold: 0.12 }
+          );
+          revealEls.forEach((el) => io.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add("is-visible"));
+        }
+      } else {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+      }
+
+      const typingEl = document.querySelector("[data-typing]");
+      if (typingEl && !prefersReduced) {
+        const text = typingEl.getAttribute("data-typing") || "";
+        const speed = 70;
+        let i = 0;
+        typingEl.textContent = "";
+        const caret = document.createElement("span");
+        caret.className = "caret";
+        typingEl.appendChild(caret);
+        const tick = () => {
+          if (i < text.length) {
+            caret.insertAdjacentText("beforebegin", text[i]);
+            i++;
+            setTimeout(tick, speed);
+          }
+        };
+        tick();
+      } else if (typingEl) {
+        typingEl.textContent = typingEl.getAttribute("data-typing") || "";
+      }
+    </script>
   </body>
 </html>

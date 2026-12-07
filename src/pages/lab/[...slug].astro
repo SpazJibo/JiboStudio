@@ -15,19 +15,29 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", {
   month: "long",
   day: "numeric",
 });
+
+const statusClass = post.data.status === "shipped" ? "pill pill-shipped" : post.data.status === "planned" ? "pill pill-planned" : "pill pill-active";
 ---
 
 <BaseLayout title={post.data.title} description={post.data.excerpt}>
-  <article class="max-w-3xl mx-auto px-4 py-16 prose dark:prose-invert prose-headings:text-tertiary">
-    <h1>{post.data.title}</h1>
-    <p class="text-sm text-gray-500 dark:text-gray-400 -mt-4">
-      {formattedDate} &middot; <span class="uppercase">{post.data.status}</span>
+  <article class="max-w-[720px] mx-auto px-4 sm:px-6 py-16">
+    <p class="meta-row mb-4 text-cyan">$ cat lab/{post.id}.mdx</p>
+    <h1 class="text-3xl md:text-5xl font-bold mb-4 reveal">{post.data.title}</h1>
+    <div class="meta-row flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 border-b border-[rgba(255,255,255,0.08)] pb-6 reveal">
+      <span>{formattedDate}</span>
+      <span>·</span>
+      <span class={statusClass}>{post.data.status}</span>
+      {post.data.tags.length > 0 && <span>·</span>}
+      {post.data.tags.map((tag) => <span class="text-purple">[{tag}]</span>)}
       {post.data.repoUrl && (
         <>
-          &middot; <a href={post.data.repoUrl} target="_blank" rel="noreferrer">repo</a>
+          <span>·</span>
+          <a href={post.data.repoUrl} target="_blank" rel="noreferrer" class="text-cyan">repo</a>
         </>
       )}
-    </p>
-    <Content />
+    </div>
+    <div class="prose-neon reveal">
+      <Content />
+    </div>
   </article>
 </BaseLayout>

@@ -9,10 +9,11 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 ---
 
 <BaseLayout title="Blog">
-  <div class="max-w-4xl mx-auto px-4 py-16">
-    <h1 class="text-4xl font-bold mb-2">Blog</h1>
-    <p class="text-gray-600 dark:text-gray-300 mb-10">Thoughts, mostly about software, occasionally about everything else.</p>
-    <ul class="space-y-6">
+  <div class="max-w-[720px] mx-auto px-4 sm:px-6 py-16">
+    <p class="meta-row mb-3 text-cyan">$ ls blog/</p>
+    <h1 class="text-4xl md:text-5xl font-bold mb-2 reveal">Blog</h1>
+    <p class="text-text-body mb-10 reveal">Thoughts, mostly about software, occasionally about everything else.</p>
+    <ul>
       {
         posts.map((post) => (
           <PostCard

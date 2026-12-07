@@ -4,80 +4,62 @@ const navLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/lab", label: "Lab" },
   { href: "/agents", label: "Agents" },
+  { href: "/spaz-on-tech", label: "Spaz on Tech" },
+  { href: "/jibo-studio", label: "JiboStudio" },
 ];
 ---
 
-<header class="sticky top-0 z-50 shadow-md">
-  <nav class="bg-gradient-to-r from-primary to-secondary">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16 md:h-20">
-        <a href="/" class="text-white font-bold text-xl tracking-tight">
-          JiboStudio
-        </a>
+<header class="sticky top-0 z-50 border-b border-[rgba(255,255,255,0.08)] bg-[rgba(13,14,23,0.85)] backdrop-blur-md">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <a href="/" class="font-mono text-text-primary hover:text-pink text-sm tracking-tight font-bold">
+        <span class="text-pink">~/</span>jibostudio
+      </a>
 
-        <div class="hidden md:flex items-center gap-2">
-          {
-            navLinks.map((link) => (
-              <a
-                href={link.href}
-                class="text-white hover:text-tertiary hover:underline px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-              >
-                {link.label}
-              </a>
-            ))
-          }
-          <button
-            id="theme-toggle"
-            type="button"
-            aria-label="Toggle dark mode"
-            class="ml-2 text-white hover:text-tertiary p-2 rounded-md transition-colors duration-200"
-          >
-            <span class="hidden dark:inline">☀️</span>
-            <span class="dark:hidden">🌙</span>
-          </button>
-        </div>
-
-        <div class="md:hidden flex items-center gap-1">
-          <button
-            id="theme-toggle-mobile"
-            type="button"
-            aria-label="Toggle dark mode"
-            class="text-white p-2 rounded-md"
-          >
-            <span class="hidden dark:inline">☀️</span>
-            <span class="dark:hidden">🌙</span>
-          </button>
-          <button
-            id="mobile-menu-button"
-            type="button"
-            aria-controls="mobile-menu"
-            aria-expanded="false"
-            class="bg-primary text-white p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-tertiary"
-          >
-            <span class="sr-only">Open main menu</span>
-            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden">
-      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+      <div class="hidden md:flex items-center gap-1">
         {
           navLinks.map((link) => (
             <a
               href={link.href}
-              class="block text-white hover:text-tertiary hover:underline px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
+              class="font-mono text-xs uppercase tracking-widest text-text-body hover:text-cyan px-3 py-2 rounded-md transition-colors duration-200"
             >
               {link.label}
             </a>
           ))
         }
       </div>
+
+      <div class="md:hidden flex items-center">
+        <button
+          id="mobile-menu-button"
+          type="button"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          class="text-text-primary p-2 rounded-md border border-[rgba(255,255,255,0.1)] min-w-[44px] min-h-[44px] flex items-center justify-center"
+        >
+          <span class="sr-only">Open main menu</span>
+          <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
   </nav>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-[rgba(255,255,255,0.08)]">
+    <div class="px-4 py-3 space-y-1">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="block font-mono text-sm uppercase tracking-widest text-text-body hover:text-cyan px-3 py-3 rounded-md transition-colors duration-200"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
 </header>
 
 <script>
@@ -87,12 +69,4 @@ const navLinks = [
     const isOpen = menu?.classList.toggle("hidden") === false;
     menuButton.setAttribute("aria-expanded", String(isOpen));
   });
-
-  function toggleTheme() {
-    const isDark = document.documentElement.classList.toggle("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-  }
-
-  document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
-  document.getElementById("theme-toggle-mobile")?.addEventListener("click", toggleTheme);
 </script>

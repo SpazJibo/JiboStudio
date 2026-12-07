@@ -1,9 +1,27 @@
 ---
 const year = new Date().getFullYear();
+const socials = [
+  { label: "youtube", href: "https://youtube.com/@spazontech" },
+  { label: "github", href: "https://github.com/spazjibo" },
+  { label: "x", href: "https://x.com/spazjibo" },
+];
 ---
 
-<footer class="mt-16 border-t border-gray-200 dark:border-gray-800">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-sm text-gray-500 dark:text-gray-400">
-    <p>&copy; {year} JiboStudio LLC.</p>
+<footer class="mt-16 border-t border-[rgba(255,255,255,0.08)]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <p class="font-mono text-xs text-text-muted">&copy; {year} JiboStudio LLC — <span class="text-cyan">~/jibostudio</span></p>
+      <nav aria-label="Social links">
+        <ul class="flex items-center gap-5">
+          {socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noreferrer" class="font-mono text-xs uppercase tracking-widest text-text-muted hover:text-pink">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   </div>
 </footer>
