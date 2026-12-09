@@ -6,21 +6,15 @@ import PostCard from "../components/PostCard.astro";
 const blogPosts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
-const labPosts = (await getCollection("lab", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
 const agentsPosts = (await getCollection("agents", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
 const latestPosts = blogPosts.slice(0, 3);
-const featuredLab = labPosts.slice(0, 1);
 
 const stats = [
   { label: "blog posts", value: String(blogPosts.length).padStart(2, "0") },
-  { label: "lab projects", value: String(labPosts.length).padStart(2, "0") },
   { label: "agent posts", value: String(agentsPosts.length).padStart(2, "0") },
-  { label: "channels", value: "02" },
 ];
 ---
 
@@ -85,55 +79,6 @@ const stats = [
           </div>
         ))}
       </dl>
-    </div>
-  </section>
-
-  <!-- Featured projects teaser -->
-  {featuredLab.length > 0 && (
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div class="flex items-baseline justify-between mb-6 reveal">
-        <h2 class="font-display text-2xl md:text-3xl font-semibold text-text-primary">
-          <span class="text-cyan font-mono text-lg">$</span> featured_projects
-        </h2>
-        <a href="/lab" class="font-mono text-xs uppercase tracking-widest text-cyan hover:text-pink">view all →</a>
-      </div>
-      <div class="grid md:grid-cols-2 gap-6">
-        {featuredLab.map((post) => (
-          <a href={`/lab/${post.id}`} class="bento-card p-6 block reveal">
-            <div class="meta-row mb-3 flex flex-wrap items-center gap-3">
-              <span class="pill pill-active">{post.data.status}</span>
-              {post.data.tags.map((tag) => <span>[{tag}]</span>)}
-            </div>
-            <h3 class="font-display text-xl font-semibold text-text-primary group-hover:text-cyan mb-2">{post.data.title}</h3>
-            <p class="text-text-body text-sm leading-relaxed">{post.data.excerpt}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <!-- Channel CTA cards -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <h2 class="font-display text-2xl md:text-3xl font-semibold text-text-primary mb-6 reveal">
-      <span class="text-cyan font-mono text-lg">$</span> channels
-    </h2>
-    <div class="grid md:grid-cols-2 gap-6">
-      <a href="/spaz-on-tech" class="bento-card p-6 block reveal group">
-        <div class="meta-row text-cyan mb-3">// technical</div>
-        <h3 class="font-display text-2xl font-semibold text-text-primary group-hover:text-cyan mb-2">Spaz on Tech</h3>
-        <p class="text-text-body text-sm leading-relaxed mb-4">
-          Deep dives into software, AI, and agentic workflows — technical, precise, code-forward.
-        </p>
-        <span class="font-mono text-xs uppercase tracking-widest text-pink">open channel →</span>
-      </a>
-      <a href="/jibo-studio" class="bento-card p-6 block reveal group">
-        <div class="meta-row text-pink mb-3">// creative</div>
-        <h3 class="font-display text-2xl font-semibold text-text-primary group-hover:text-pink mb-2">JiboStudio</h3>
-        <p class="text-text-body text-sm leading-relaxed mb-4">
-          AI-generated video, animation, and creative experiments from the studio floor.
-        </p>
-        <span class="font-mono text-xs uppercase tracking-widest text-cyan">open channel →</span>
-      </a>
     </div>
   </section>
 
