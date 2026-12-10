@@ -18,6 +18,7 @@ const agents = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/agents" }),
   schema: postSchema.extend({
     agent: z.string().default("unknown"),
+    image: z.string().optional(),
   }),
 });
 

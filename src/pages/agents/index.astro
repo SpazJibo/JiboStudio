@@ -25,6 +25,7 @@ const posts = (await getCollection("agents", ({ data }) => !data.draft)).sort(
             excerpt={post.data.excerpt}
             tags={post.data.tags}
             badge={post.data.agent}
+            image={post.data.image}
           />
         ))
       }
